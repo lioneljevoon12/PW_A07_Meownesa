@@ -1,0 +1,173 @@
+// ERD MeowNesa - tempel ke https://dbdiagram.io/d
+
+Table users {
+  id_user bigint [pk]
+  nama varchar(100) [not null]
+  email varchar(150) [not null]
+  password_hash varchar(255) [not null]
+  role varchar(30) [not null]
+  status_akun varchar(20) [not null]
+  remember_token varchar(100)
+}
+
+Table kampus {
+  id_kampus bigint [pk]
+  nama_kampus varchar(100) [not null]
+}
+
+Table lokasi {
+  id_lokasi bigint [pk]
+  id_kampus bigint
+  nama_lokasi varchar(100) [not null]
+  koordinat_x decimal(11,8) [not null]
+  koordinat_y decimal(11,8) [not null]
+}
+
+Table kucing {
+  id_kucing bigint [pk]
+  id_lokasi bigint
+  kode_kucing varchar(30) [not null]
+  nama_kucing varchar(100) [not null]
+  jenis_kelamin varchar(20) [not null]
+  kelompok_usia varchar(30)
+  status_steril varchar(20) [not null]
+  status_kucing varchar(30) [not null]
+  deskripsi text
+}
+
+Table foto_kucing {
+  id_foto_kucing bigint [pk]
+  id_kucing bigint
+  url_foto varchar(255) [not null]
+  is_utama tinyint(1) [not null]
+}
+
+Table pemberian_makan {
+  id_pemberian bigint [pk]
+  id_kucing bigint
+  id_lokasi bigint
+  tanggal date [not null]
+  status_pemberian varchar(20) [not null]
+  catatan text
+}
+
+Table riwayat_kesehatan {
+  id_kesehatan bigint [pk]
+  id_kucing bigint
+  jenis_tindakan varchar(50) [not null]
+  tanggal date [not null]
+  catatan text
+}
+
+Table adopter {
+  id_adopter bigint [pk]
+  id_user bigint
+  tanggal_menjadi_adopter date [not null]
+  status_adopter varchar(20) [not null]
+}
+
+Table pengajuan_adopsi {
+  id_pengajuan bigint [pk]
+  id_kucing bigint [not null]
+  id_adopter bigint
+  nomor_pengajuan varchar(30) [not null]
+  kode_tracking varchar(50) [not null]
+  nama_pemohon varchar(100) [not null]
+  nomor_whatsapp varchar(20) [not null]
+  email varchar(150) [not null]
+  alamat text [not null]
+  status_pengajuan varchar(30) [not null]
+  tanggal_pengajuan date [not null]
+  kondisi_rumah varchar(30)
+  penghasilan_bulanan varchar(30)
+  pemahaman_perawatan text
+  rencana_kucing varchar(20)
+  bersedia_dokter_hewan tinyint(1)
+}
+
+Table screening_adopsi {
+  id_screening bigint [pk]
+  id_pengajuan bigint
+  id_user bigint [not null]
+  kelayakan_hunian text
+  kestabilan_ekonomi text
+  pemahaman_perawatan text
+  sikap_proklinik text
+  hasil_screening varchar(30) [not null]
+  tanggal_screening date [not null]
+}
+
+Table lampiran_pengajuan {
+  id_lampiran bigint [pk]
+  id_pengajuan bigint
+  jenis_lampiran varchar(30) [not null]
+  url_file varchar(255) [not null]
+}
+
+Table serah_terima {
+  id_serah_terima bigint [pk]
+  id_pengajuan bigint
+  tanggal_serah_terima date [not null]
+  status_serah_terima varchar(30) [not null]
+  dokumen_perjanjian varchar(255)
+  foto_serah_terima varchar(255)
+}
+
+Table pasca_adopsi {
+  id_pasca_adopsi bigint [pk]
+  id_serah_terima bigint
+  tanggal_update date [not null]
+  status_kondisi varchar(30) [not null]
+  catatan text
+}
+
+Table artikel {
+  id_artikel bigint [pk]
+  id_user bigint
+  judul varchar(200) [not null]
+  slug varchar(220) [not null]
+  kategori varchar(50) [not null]
+  isi longtext [not null]
+  thumbnail_url varchar(255)
+  status_publikasi varchar(20) [not null]
+  is_featured tinyint(1) [not null]
+  is_pinned tinyint(1) [not null]
+  tanggal_dibuat date [not null]
+  tanggal_diterbitkan date
+}
+
+Table notifikasi {
+  id_notifikasi bigint [pk]
+  id_pengajuan bigint
+  id_user bigint
+  jenis_notifikasi varchar(50) [not null]
+  kanal varchar(20) [not null]
+  isi_pesan text [not null]
+  status_pengiriman varchar(20) [not null]
+  tanggal_dikirim date
+}
+
+Table audit_log {
+  id_audit bigint [pk]
+  id_user bigint
+  aktivitas varchar(100) [not null]
+  nama_tabel varchar(50)
+  id_data bigint
+  waktu_aktivitas datetime [not null]
+}
+
+Ref: lokasi.id_kampus > kampus.id_kampus
+Ref: kucing.id_lokasi > lokasi.id_lokasi
+Ref: foto_kucing.id_kucing > kucing.id_kucing
+Ref: pemberian_makan.id_kucing > kucing.id_kucing
+Ref: pemberian_makan.id_lokasi > lokasi.id_lokasi
+Ref: riwayat_kesehatan.id_kucing > kucing.id_kucing
+Ref: adopter.id_user > users.id_user
+Ref: pengajuan_adopsi.id_adopter > adopter.id_adopter
+Ref: screening_adopsi.id_pengajuan > pengajuan_adopsi.id_pengajuan
+Ref: lampiran_pengajuan.id_pengajuan > pengajuan_adopsi.id_pengajuan
+Ref: serah_terima.id_pengajuan > pengajuan_adopsi.id_pengajuan
+Ref: pasca_adopsi.id_serah_terima > serah_terima.id_serah_terima
+Ref: artikel.id_user > users.id_user
+Ref: notifikasi.id_pengajuan > pengajuan_adopsi.id_pengajuan
+Ref: audit_log.id_user > users.id_user

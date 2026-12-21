@@ -1,0 +1,6 @@
+.env
+public/uploads/*
+!public/uploads/.htaccess
+storage/private/*
+!storage/private/.gitkeep
+/vendor/
