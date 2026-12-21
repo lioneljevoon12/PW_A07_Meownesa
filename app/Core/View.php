@@ -17,11 +17,11 @@ final class View
         echo self::capture($view, $data);
     }
 
-    private static function capture(string $view, array $data): string
+    private static function capture(string $__view, array $__data): string
     {
-        extract($data, EXTR_SKIP);
+        extract($__data, EXTR_SKIP);
         ob_start();
-        require APP_PATH . '/views/' . $view . '.php';
+        require APP_PATH . '/views/' . $__view . '.php';
         return (string) ob_get_clean();
     }
 }
