@@ -2,7 +2,6 @@
 use App\Core\Auth;
 
 $user = Auth::user();
-$isSuper = $user['role'] === 'superadmin';
 $menu = [
     ['dashboard', 'admin',      'bi-grid-1x2',        'Dashboard'],
     ['kucing',    'admin/kucing',   'bi-card-list',      'Data Kucing'],
@@ -22,7 +21,7 @@ $menu = [
         <div class="mn-side-head d-flex align-items-center justify-content-between">
             <a href="<?= url() ?>" class="d-flex align-items-center gap-2 text-decoration-none">
                 <img src="<?= asset('img/brand/meownesa-logo.png') ?>" alt="MeowNesa" class="mn-side-logo">
-                <span class="mn-side-badge"><?= $isSuper ? 'SUPER' : 'ADMIN' ?></span>
+                <span class="mn-side-badge">ADMIN</span>
             </a>
             <button class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup"></button>
         </div>
@@ -41,7 +40,7 @@ $menu = [
                 <span class="mn-side-avatar"><?= e(mb_strtoupper(mb_substr($user['nama'], 0, 1))) ?></span>
                 <span class="flex-grow-1 text-truncate">
                     <span class="d-block fw-bold small text-truncate"><?= e($user['nama']) ?></span>
-                    <span class="d-block mn-side-role"><?= $isSuper ? 'Super Admin' : 'Admin Jaga Satwa' ?></span>
+                    <span class="d-block mn-side-role">Admin Jaga Satwa</span>
                 </span>
                 <button class="mn-side-logout" title="Keluar" aria-label="Keluar"><i class="bi bi-box-arrow-right"></i></button>
             </form>

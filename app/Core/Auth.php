@@ -74,7 +74,6 @@ final class Auth
     public static function homeFor(string $role): string
     {
         return match ($role) {
-            'superadmin' => 'admin',
             'admin'      => 'admin',
             default      => '',
         };

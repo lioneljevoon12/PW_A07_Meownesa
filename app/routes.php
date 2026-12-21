@@ -33,9 +33,9 @@ $router->get('/login', [new AuthController(), 'form']);
 $router->post('/login', [new AuthController(), 'login']);
 $router->post('/logout', [new AuthController(), 'logout'], [Guard::auth()]);
 
-$router->get('/admin', [new DashboardController(), 'index'], [Guard::role('admin', 'superadmin')]);
+$router->get('/admin', [new DashboardController(), 'index'], [Guard::role('admin')]);
 
-$admin = [Guard::role('admin', 'superadmin')];
+$admin = [Guard::role('admin')];
 $kucingAdmin = new KucingAdminController();
 $router->get('/admin/kucing', [$kucingAdmin, 'index'], $admin);
 $router->get('/admin/kucing/data', [$kucingAdmin, 'data'], $admin);

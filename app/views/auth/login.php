@@ -3,7 +3,7 @@
         <div class="text-center mb-4">
             <img src="<?= asset('img/brand/meownesa-logo.png') ?>" alt="MeowNesa" height="48" class="mb-3">
             <h1 class="h4 mn-display fw-bold mb-1">Portal Pengurus</h1>
-            <p class="text-muted small mb-0">Khusus Admin Jaga Satwa &amp; Super Admin</p>
+            <p class="text-muted small mb-0">Khusus Admin Jaga Satwa</p>
         </div>
 
         <?php if ($m = flash('error')): ?><div class="alert alert-danger py-2 small" role="alert"><?= e($m) ?></div><?php endif; ?>

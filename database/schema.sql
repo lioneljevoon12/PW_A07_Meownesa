@@ -1,7 +1,5 @@
 -- ============================================================================
 -- MeowNesa — Skema Basis Data (16 tabel, Bab 2.5.2 Proposal)
--- Khusus versi UAS (PHP native). Versi product-ready memakai migrasi Laravel
--- sendiri di backend/sources/database/migrations (struktur tabel dibuat setara).
 -- Target: MySQL 8 / MariaDB 10.4+, InnoDB, utf8mb4.
 -- ============================================================================
 
@@ -20,7 +18,7 @@ CREATE TABLE users (
     nama           VARCHAR(100) NOT NULL,
     email          VARCHAR(150) NOT NULL,
     password_hash  VARCHAR(255) NOT NULL,
-    role           VARCHAR(30)  NOT NULL DEFAULT 'admin',   -- superadmin | admin | adopter
+    role           VARCHAR(30)  NOT NULL DEFAULT 'admin',   -- admin | adopter
     status_akun    VARCHAR(20)  NOT NULL DEFAULT 'aktif',   -- aktif | nonaktif
     remember_token VARCHAR(100) NULL,
     created_at     TIMESTAMP NULL DEFAULT NULL,

@@ -31,7 +31,6 @@ try {
     $hash = password_hash(config('seed_password'), PASSWORD_BCRYPT, ['cost' => 12]);
     $ins = $server->prepare('INSERT INTO users (id_user, nama, email, password_hash, role, status_akun, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?)');
     foreach ([
-        [1, 'Super Admin MeowNesa',       'superadmin@unesa.ac.id',          'superadmin'],
         [2, 'Admin Jaga Satwa UNESA',     'admin@jagasatwa.unesa.ac.id',     'admin'],
         [3, 'Relawan Feeder Ketintang',   'relawan.ketintang@unesa.ac.id',   'admin'],
     ] as [$id, $nama, $email, $role]) {
@@ -42,7 +41,7 @@ try {
     $server->exec(file_get_contents($root . '/seed.sql'));
 
     echo "\nSelesai. Database: {$c['name']}\n";
-    echo "Login: superadmin@unesa.ac.id | admin@jagasatwa.unesa.ac.id  (password: sesuai SEED_PASSWORD)\n";
+    echo "Login: admin@jagasatwa.unesa.ac.id  (password: sesuai SEED_PASSWORD)\n";
 } catch (Throwable $e) {
     fwrite(STDERR, 'Gagal: ' . $e->getMessage() . "\n");
     exit(1);

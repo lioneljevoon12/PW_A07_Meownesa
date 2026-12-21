@@ -1,7 +1,7 @@
 -- ============================================================================
 -- MeowNesa — Data awal (master + contoh). Dijalankan SETELAH schema.sql dan
--- setelah tabel users terisi (id 1 = superadmin, 2 = admin, 3 = relawan),
--- lihat uas/bin/install.php. Isinya setara dengan seeder Laravel di backend/.
+-- setelah tabel users terisi (id 2 = admin, 3 = relawan),
+-- lihat uas/bin/install.php.
 -- ============================================================================
 
 SET NAMES utf8mb4;

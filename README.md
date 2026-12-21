@@ -23,10 +23,9 @@ Sistem informasi manajemen adopsi kucing untuk Jaga Satwa UNESA. Aplikasi ini di
 5. Buka http://localhost:8080. Halaman login admin ada di `/login`.
 
 Akun yang tersedia dari seed:
-- `superadmin@unesa.ac.id`
 - `admin@jagasatwa.unesa.ac.id`
 
-Password keduanya diambil dari `SEED_PASSWORD` di `.env` (default: `admin123`).
+Password akun ini diambil dari `SEED_PASSWORD` di `.env` (default: `admin123`).
 
 Kalau mau di-deploy ke hosting PHP biasa, arahkan document root ke folder `public/`. Alternatif lain: isi `public/` diupload ke `htdocs`, sedangkan `app/`, `config/`, dan `database/` ditaruh di luar web root.
 
